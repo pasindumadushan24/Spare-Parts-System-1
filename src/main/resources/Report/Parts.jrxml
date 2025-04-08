@@ -1,0 +1,292 @@
+<!-- Created with Jaspersoft Studio version 7.0.0.final using JasperReports Library version 7.0.0-b478feaa9aab4375eba71de77b4ca138ad2f62aa  -->
+<jasperReport name="Parts" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="636b5ddf-4b14-4675-aadc-3cb57e86e62c">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="SparepArtssystemDBConnection"/>
+	<query language="SQL"><![CDATA[SELECT 
+    o.order_id,
+    o.customer_id,
+    o.order_date,
+    od.item_id,
+    i.des AS description,
+    od.qty,
+    od.unit_price,
+    (od.qty * od.unit_price) AS total_item_amount,
+    p.payment_id,
+    p.total AS order_total,
+    p.paid,
+    p.balance,
+    p.method
+FROM 
+    orders o
+LEFT JOIN 
+    order_details od ON o.order_id = od.order_id
+LEFT JOIN 
+    item i ON od.item_id = i.item_id
+LEFT JOIN 
+    payment p ON o.order_id = p.order_id
+ORDER BY 
+    o.order_id
+]]></query>
+	<field name="order_id" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="order_id"/>
+		<property name="com.jaspersoft.studio.field.label" value="order_id"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="orders"/>
+	</field>
+	<field name="customer_id" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="customer_id"/>
+		<property name="com.jaspersoft.studio.field.label" value="customer_id"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="orders"/>
+	</field>
+	<field name="order_date" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="order_date"/>
+		<property name="com.jaspersoft.studio.field.label" value="order_date"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="orders"/>
+	</field>
+	<field name="item_id" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="item_id"/>
+		<property name="com.jaspersoft.studio.field.label" value="item_id"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="order_details"/>
+	</field>
+	<field name="description" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="des"/>
+		<property name="com.jaspersoft.studio.field.label" value="description"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="item"/>
+	</field>
+	<field name="qty" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="qty"/>
+		<property name="com.jaspersoft.studio.field.label" value="qty"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="order_details"/>
+	</field>
+	<field name="unit_price" class="java.lang.Double">
+		<property name="com.jaspersoft.studio.field.name" value="unit_price"/>
+		<property name="com.jaspersoft.studio.field.label" value="unit_price"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="order_details"/>
+	</field>
+	<field name="total_item_amount" class="java.lang.Double">
+		<property name="com.jaspersoft.studio.field.name" value="total_item_amount"/>
+		<property name="com.jaspersoft.studio.field.label" value="total_item_amount"/>
+	</field>
+	<field name="payment_id" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="payment_id"/>
+		<property name="com.jaspersoft.studio.field.label" value="payment_id"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="payment"/>
+	</field>
+	<field name="order_total" class="java.lang.Double">
+		<property name="com.jaspersoft.studio.field.name" value="total"/>
+		<property name="com.jaspersoft.studio.field.label" value="order_total"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="payment"/>
+	</field>
+	<field name="paid" class="java.lang.Double">
+		<property name="com.jaspersoft.studio.field.name" value="paid"/>
+		<property name="com.jaspersoft.studio.field.label" value="paid"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="payment"/>
+	</field>
+	<field name="balance" class="java.lang.Double">
+		<property name="com.jaspersoft.studio.field.name" value="balance"/>
+		<property name="com.jaspersoft.studio.field.label" value="balance"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="payment"/>
+	</field>
+	<field name="method" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="method"/>
+		<property name="com.jaspersoft.studio.field.label" value="method"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="payment"/>
+	</field>
+	<background splitType="Stretch"/>
+	<title height="79" splitType="Stretch">
+		<element kind="staticText" uuid="63ae48dc-29f1-47d2-b593-f9a735ce44a1" x="232" y="10" width="100" height="30" fontSize="22.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Report]]></text>
+		</element>
+	</title>
+	<pageHeader height="35" splitType="Stretch"/>
+	<columnHeader height="30" splitType="Stretch">
+		<element kind="staticText" uuid="ca986990-3b4b-4831-a09c-24cb9c7321ce" x="0" y="0" width="51" height="30" fontSize="8.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[order_id]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="b2796058-2a01-471f-8f12-cbbed09571c9"/>
+			<box>
+				<pen lineWidth="1.0"/>
+			</box>
+		</element>
+		<element kind="staticText" uuid="1ff084d3-c147-48ff-b637-a6c1a496ff40" x="51" y="0" width="42" height="30" fontSize="8.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[customer_id]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="d688e222-3a16-448d-8f77-8efc6ba6a9ed"/>
+			<box>
+				<pen lineWidth="1.0"/>
+			</box>
+		</element>
+		<element kind="staticText" uuid="4b8e8a82-a358-45e3-9271-687d8f99f348" x="93" y="0" width="42" height="30" fontSize="8.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[order_date]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="ee5a367d-a037-4962-aebe-9ac3676b9497"/>
+			<box>
+				<pen lineWidth="1.0"/>
+			</box>
+		</element>
+		<element kind="staticText" uuid="2838173d-3d2b-4b34-8657-5e6d013fa114" x="135" y="0" width="42" height="30" fontSize="8.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[item_id]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="4474d694-86c8-45c2-b1fa-05b4faebdfa0"/>
+			<box>
+				<pen lineWidth="1.0"/>
+			</box>
+		</element>
+		<element kind="staticText" uuid="10124470-bc13-47ab-97f5-0ce5bc5b2f24" x="177" y="0" width="42" height="30" fontSize="8.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[description]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="994975e7-14c0-4f98-ba61-9b95f9083fe0"/>
+			<box>
+				<pen lineWidth="1.0"/>
+			</box>
+		</element>
+		<element kind="staticText" uuid="a00c52b2-5604-4e51-85a1-2f6136257f08" x="219" y="0" width="42" height="30" fontSize="8.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[qty]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="e0cfb231-28fc-4d04-a570-0e2be18e6fb9"/>
+			<box>
+				<pen lineWidth="1.0"/>
+			</box>
+		</element>
+		<element kind="staticText" uuid="28d937de-315e-45bf-94ff-de7b9d412f19" x="261" y="0" width="42" height="30" fontSize="8.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[unit_price]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="f018fa3e-8f2c-4b45-a769-e17b82432cb1"/>
+			<box>
+				<pen lineWidth="1.0"/>
+			</box>
+		</element>
+		<element kind="staticText" uuid="6fcd5199-a92c-44d3-9ee9-72c16aed490e" x="303" y="0" width="42" height="30" fontSize="8.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[total_item_amount]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="5816f27b-1b19-4ec4-a71a-d19053575860"/>
+			<box>
+				<pen lineWidth="1.0"/>
+			</box>
+		</element>
+		<element kind="staticText" uuid="3024a164-059f-491d-b046-7bb1b6da8d63" x="345" y="0" width="42" height="30" fontSize="8.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[payment_id]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="1caac6da-8ba5-4ae8-985d-e9106e844563"/>
+			<box>
+				<pen lineWidth="1.0"/>
+			</box>
+		</element>
+		<element kind="staticText" uuid="e3b642d9-ff64-4571-b319-d76a4dc5839e" x="387" y="0" width="42" height="30" fontSize="8.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[order_total]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="5fa79101-573e-4966-9ee0-cbdebf70374a"/>
+			<box>
+				<pen lineWidth="1.0"/>
+			</box>
+		</element>
+		<element kind="staticText" uuid="fd999908-6dde-4ffd-8f18-2cb141f7ea2f" x="429" y="0" width="42" height="30" fontSize="8.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[paid]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="758503bd-50b0-479b-bbd9-a8f6c8a4f44a"/>
+			<box>
+				<pen lineWidth="1.0"/>
+			</box>
+		</element>
+		<element kind="staticText" uuid="5d138f49-cf25-4ad4-b339-c672189a103f" x="471" y="0" width="42" height="30" fontSize="8.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[balance]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="b0a1cd09-3f4d-4e27-81b8-b3c3c95fabdb"/>
+			<box>
+				<pen lineWidth="1.0"/>
+			</box>
+		</element>
+		<element kind="staticText" uuid="349aa9a6-f5cc-404f-89fd-58c63be9af16" x="513" y="0" width="42" height="30" fontSize="8.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[method]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="8236925d-3c85-4216-9c7d-3af2a39b3f9d"/>
+			<box>
+				<pen lineWidth="1.0"/>
+			</box>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="30" splitType="Stretch">
+			<element kind="textField" uuid="f42b9a14-a6ed-4d84-a15c-7da4af5feee8" x="0" y="0" width="51" height="30" fontSize="8.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{order_id}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="b2796058-2a01-471f-8f12-cbbed09571c9"/>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="03eed0a0-c3d8-4b94-8a9f-aa0f7e394071" x="51" y="0" width="42" height="30" fontSize="8.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{customer_id}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="d688e222-3a16-448d-8f77-8efc6ba6a9ed"/>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="fd893663-42bb-43e2-9420-ccb5ec729845" x="93" y="0" width="42" height="30" fontSize="8.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{order_date}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="ee5a367d-a037-4962-aebe-9ac3676b9497"/>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="6d0bc3c2-ed2d-4460-baca-3b705c14869a" x="135" y="0" width="42" height="30" fontSize="8.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{item_id}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="4474d694-86c8-45c2-b1fa-05b4faebdfa0"/>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="42776bac-fb4b-4354-9f80-71b4608d177b" x="177" y="0" width="42" height="30" fontSize="8.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{description}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="994975e7-14c0-4f98-ba61-9b95f9083fe0"/>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="813b9758-9902-4f23-b6a8-bf5e59879cff" x="219" y="0" width="42" height="30" fontSize="8.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{qty}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="e0cfb231-28fc-4d04-a570-0e2be18e6fb9"/>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="c0bced45-6608-4a5c-b291-89a8869e7c84" x="261" y="0" width="42" height="30" fontSize="8.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{unit_price}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="f018fa3e-8f2c-4b45-a769-e17b82432cb1"/>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="e978eb78-0b7c-462e-b938-578b97fdae4d" x="303" y="0" width="42" height="30" fontSize="8.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{total_item_amount}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="5816f27b-1b19-4ec4-a71a-d19053575860"/>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="4ce7c933-47df-4a20-a4ab-50aebf394010" x="345" y="0" width="42" height="30" fontSize="8.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{payment_id}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="1caac6da-8ba5-4ae8-985d-e9106e844563"/>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="aa158456-8ab7-4e3f-9b5f-466f37d532df" x="387" y="0" width="42" height="30" fontSize="8.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{order_total}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="5fa79101-573e-4966-9ee0-cbdebf70374a"/>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="cb35f087-828c-4f0a-93ff-27ffec8bf267" x="429" y="0" width="42" height="30" fontSize="8.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{paid}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="758503bd-50b0-479b-bbd9-a8f6c8a4f44a"/>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="70f47c3a-a3e6-4503-a253-1b3155b0d92a" x="471" y="0" width="42" height="30" fontSize="8.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{balance}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="b0a1cd09-3f4d-4e27-81b8-b3c3c95fabdb"/>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="aa6ceafb-7606-4ef9-b343-34693b1ec855" x="513" y="0" width="42" height="30" fontSize="8.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{method}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="8236925d-3c85-4216-9c7d-3af2a39b3f9d"/>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+			</element>
+		</band>
+	</detail>
+	<columnFooter height="45" splitType="Stretch"/>
+	<pageFooter height="54" splitType="Stretch"/>
+	<summary height="42" splitType="Stretch"/>
+</jasperReport>

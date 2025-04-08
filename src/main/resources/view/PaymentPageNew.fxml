@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="648.0" prefWidth="1275.0" style="-fx-background-color: #1e3799;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.sparepartssystem.controller.paymentController">
+   <children>
+      <VBox prefHeight="635.0" prefWidth="469.0" style="-fx-background-color: #ffeaa7;">
+         <children>
+            <ImageView fitHeight="508.0" fitWidth="477.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/3d-rendering-smartphone-with-hand-3d-pastel-business-finance-icon-set_159562-1637%20(1).jpg" />
+               </image>
+               <VBox.margin>
+                  <Insets top="60.0" />
+               </VBox.margin>
+            </ImageView>
+         </children>
+      </VBox>
+      <VBox layoutX="537.0" layoutY="36.0" prefHeight="563.0" prefWidth="670.0" style="-fx-background-color: #dfe4ea; -fx-background-radius: 25;">
+         <children>
+            <Label prefHeight="45.0" prefWidth="349.0" text="Payment Form">
+               <font>
+                  <Font name="Bodoni MT Bold" size="36.0" />
+               </font>
+               <padding>
+                  <Insets bottom="10.0" left="100.0" />
+               </padding>
+               <VBox.margin>
+                  <Insets bottom="40.0" left="130.0" top="30.0" />
+               </VBox.margin>
+            </Label>
+            <HBox prefHeight="32.0" prefWidth="320.0">
+               <children>
+                  <Label prefHeight="25.0" prefWidth="165.0" text="Payment ID                :">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="txtPaymentId" editable="false" prefHeight="25.0" prefWidth="219.0" promptText="P000" style="-fx-background-color: #ffffff;">
+                     <HBox.margin>
+                        <Insets left="30.0" />
+                     </HBox.margin></TextField>
+               </children>
+               <VBox.margin>
+                  <Insets bottom="20.0" left="125.0" />
+               </VBox.margin>
+            </HBox>
+            <HBox prefHeight="32.0" prefWidth="320.0">
+               <children>
+                  <Label prefHeight="25.0" prefWidth="165.0" text="Order ID                     :">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Label>
+                  <ComboBox fx:id="cmbOrderId" onAction="#cmbOrderOnAction" prefHeight="27.0" prefWidth="219.0">
+                     <HBox.margin>
+                        <Insets left="30.0" />
+                     </HBox.margin></ComboBox>
+               </children>
+               <VBox.margin>
+                  <Insets bottom="20.0" left="125.0" />
+               </VBox.margin>
+            </HBox>
+            <HBox prefHeight="32.0" prefWidth="320.0">
+               <children>
+                  <Label prefHeight="25.0" prefWidth="166.0" text="Customer ID              :">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="lblCustomerId" prefHeight="18.0" prefWidth="207.0" text="C000" textFill="#3f3c3c">
+                     <HBox.margin>
+                        <Insets left="32.0" />
+                     </HBox.margin></Label>
+               </children>
+               <VBox.margin>
+                  <Insets bottom="20.0" left="125.0" />
+               </VBox.margin>
+            </HBox>
+            <HBox prefHeight="32.0" prefWidth="320.0">
+               <children>
+                  <Label prefHeight="25.0" prefWidth="165.0" text="Total Amount (Rs.)   :">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="txtTotalAmount" editable="true" prefHeight="25.0" prefWidth="221.0" promptText="xxxxx.xx" style="-fx-background-color: #ffffff;">
+                     <HBox.margin>
+                        <Insets left="30.0" />
+                     </HBox.margin></TextField>
+               </children>
+               <VBox.margin>
+                  <Insets bottom="20.0" left="125.0" />
+               </VBox.margin>
+            </HBox>
+            <HBox prefHeight="32.0" prefWidth="320.0">
+               <children>
+                  <Label prefHeight="25.0" prefWidth="162.0" text="Paid Amount (Rs.)    :">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="txtPaidAmount" prefHeight="25.0" prefWidth="223.0" promptText="xxxxx.xx" style="-fx-background-color: #ffffff;">
+                     <HBox.margin>
+                        <Insets left="32.0" />
+                     </HBox.margin></TextField>
+               </children>
+               <VBox.margin>
+                  <Insets bottom="20.0" left="125.0" />
+               </VBox.margin>
+            </HBox>
+            <HBox prefHeight="32.0" prefWidth="673.0">
+               <children>
+                  <Label prefHeight="25.0" prefWidth="162.0" text="Balance (Rs.)             :">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="txtBalance" editable="false" prefHeight="25.0" prefWidth="223.0" promptText="xxxxx.xx" style="-fx-background-color: #ffffff;">
+                     <HBox.margin>
+                        <Insets left="32.0" />
+                     </HBox.margin></TextField>
+               </children>
+               <VBox.margin>
+                  <Insets bottom="20.0" left="125.0" />
+               </VBox.margin>
+            </HBox>
+            <HBox prefHeight="32.0" prefWidth="320.0">
+               <children>
+                  <Label prefHeight="25.0" prefWidth="162.0" text="Payment Method      :">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Label>
+                  <ComboBox fx:id="cmbPaymentMethod" prefHeight="25.0" prefWidth="224.0">
+                     <items>
+                        <FXCollections fx:factory="observableArrayList">
+                           <String fx:value="Cash" />
+                           <String fx:value="Card" />
+                           <String fx:value="Online" />
+                        </FXCollections>
+                     </items>
+                     <HBox.margin>
+                        <Insets left="30.0" />
+                     </HBox.margin>
+                  </ComboBox>
+               </children>
+               <VBox.margin>
+                  <Insets bottom="20.0" left="125.0" />
+               </VBox.margin>
+            </HBox>
+            <HBox prefHeight="66.0" prefWidth="576.0">
+               <children>
+                  <Button onAction="#btnPayOn" prefWidth="120" style="-fx-background-radius: 5; -fx-background-color: #00b894;" text="💵 Pay Now">
+                     <font>
+                        <Font size="15.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets left="50.0" />
+                     </HBox.margin></Button>
+                  <Button onAction="#btnClear" prefWidth="120" style="-fx-background-radius: 5; -fx-background-color: #fab1a0;" text="🧹 Clear">
+                     <HBox.margin>
+                        <Insets left="20.0" />
+                     </HBox.margin>
+                     <font>
+                        <Font size="15.0" />
+                     </font></Button>
+                  <Button mnemonicParsing="false" onAction="#btnBackPage" style="-fx-background-radius: 5; -fx-background-color: #a4b0be;" text="🔙 Back">
+                     <HBox.margin>
+                        <Insets left="20.0" />
+                     </HBox.margin>
+                     <font>
+                        <Font size="15.0" />
+                     </font></Button>
+               </children>
+               <VBox.margin>
+                  <Insets left="125.0" top="20.0" />
+               </VBox.margin>
+            </HBox>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>
